@@ -7,23 +7,21 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.entity.ArmorStand;
 
 import com.wolfdrache.salormurder.helper.LootChestHelper;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Interaction;
 
 public class LootChest {
-    private static class LootTable {
-        public final Material material;
-        public final int max;
-        public final int min;
-        public final int chance;
-
-        public LootTable(Material material, int max, int min, int chance) {
-            this.material = material;
-            this.max = max;
-            this.min = min;
-            this.chance = chance;
+    public static class LootChestEntities {
+        public BlockDisplay blockDisplay;
+        public Interaction interaction;
+        public LootChestEntities(BlockDisplay blockDisplay, Interaction interaction) {
+            this.blockDisplay = blockDisplay;
+            this.interaction = interaction;
         }
+    }
+    private record LootTable(Material material, int max, int min, int chance) {
     }
     private final static List<LootTable> lootTables = List.of(
         new LootTable(Material.EMERALD, 2, 1, 100)
@@ -34,10 +32,10 @@ public class LootChest {
     }
 
     public final Map<Material, Integer> items = new HashMap<>();
-    public ArmorStand armorstand;
+    public LootChestEntities armorstand;
 
     public LootChest(Location armorstandLocation) {
-        this.armorstand = LootChestHelper.createArmorStand(armorstandLocation);
+        this.armorstand = LootChestHelper.createLootChest(armorstandLocation);
         for (LootTable lootTable : lootTables) {
             int randomChance = ThreadLocalRandom.current().nextInt(100);
             if (randomChance < lootTable.chance) {

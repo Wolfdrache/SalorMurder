@@ -1,6 +1,5 @@
 package com.wolfdrache.salormurder;
 
-import com.wolfdrache.salormurder.models.ConfigModes;
 import com.wolfdrache.serverapi.coins.CoinService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRoundMode;

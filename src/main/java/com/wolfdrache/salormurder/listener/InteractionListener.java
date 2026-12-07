@@ -3,9 +3,7 @@ package com.wolfdrache.salormurder.listener;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.ItemFrame;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -71,8 +69,8 @@ public class InteractionListener implements Listener {
 
     @EventHandler 
     public void onLootChestInteract(PlayerInteractAtEntityEvent event) {
-        if (!(event.getRightClicked() instanceof ArmorStand armorstand)) return;
-        if (!LootChestHelper.isLootChest(armorstand)) return;
+        if (!(event.getRightClicked() instanceof Interaction blockDisplay)) return;
+        if (!LootChestHelper.isLootChest(blockDisplay)) return;
         Player player = event.getPlayer();
         RoundSM round = roundManager.getRoundByPlayer(player);
         if (round == null) return;
@@ -82,7 +80,7 @@ public class InteractionListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        Location location = armorstand.getLocation();
+        Location location = blockDisplay.getLocation();
         roundManager.playerLootChest(round, player, location);
     }
 

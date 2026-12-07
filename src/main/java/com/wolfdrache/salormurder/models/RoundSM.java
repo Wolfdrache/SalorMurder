@@ -115,17 +115,18 @@ public class RoundSM implements IRound {
     public void initializeLootChests() {
         lootChests.clear();
         for (Location location : map.lootchests) {
-            lootChests.put(location, new LootChest(location));
+            lootChests.put(new Location(location.getWorld(), location.getX(), location.getY(), location.getZ()), new LootChest(location));
         }
     }
 
     public void refillLootChests() {
         for (Location location : map.lootchests) {
-            LootChest lootChest = lootChests.get(location);
+            Location key = new Location(location.getWorld(), location.getX(), location.getY(), location.getZ());
+            LootChest lootChest = lootChests.get(key);
             if (lootChest == null) {
-                lootChests.put(location, new LootChest(location));
-            } else if (lootChest.armorstand == null || lootChest.armorstand.isDead()) {
-                lootChests.put(location, new LootChest(location));
+                lootChests.put(key, new LootChest(location));
+            } else if (lootChest.armorstand == null || lootChest.armorstand.blockDisplay == null || lootChest.armorstand.interaction == null) {
+                lootChests.put(key, new LootChest(location));
             } else {
                 lootChest.refill();
             }
@@ -148,7 +149,8 @@ public class RoundSM implements IRound {
         }
         inventory.remove(Material.BARRIER);
         lootChests.remove(location);
-        lootChest.armorstand.remove();
+        lootChest.armorstand.interaction.remove();
+        lootChest.armorstand.blockDisplay.remove();
     }
 
     public void addLootChest(Location location, Player player, ItemStack tridentCost) {
@@ -173,8 +175,13 @@ public class RoundSM implements IRound {
 
     public void removeAllLootChests() {
         for (LootChest lootChest : lootChests.values()) {
-            if (lootChest.armorstand != null && !lootChest.armorstand.isDead()) {
-                lootChest.armorstand.remove();
+            if (lootChest.armorstand != null) {
+                if (lootChest.armorstand.interaction != null) {
+                    lootChest.armorstand.interaction.remove();
+                }
+                if (lootChest.armorstand.blockDisplay != null) {
+                    lootChest.armorstand.blockDisplay.remove();
+                }
             }
         }
         lootChests.clear();
