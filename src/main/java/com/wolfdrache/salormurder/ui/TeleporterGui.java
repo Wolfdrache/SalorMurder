@@ -6,6 +6,7 @@ import java.util.Map;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -71,7 +72,7 @@ public class TeleporterGui implements Listener {
     public void onInventoryClick(InventoryClickEvent event) {
         Player player = (Player) event.getWhoClicked();
         Inventory topInventory = event.getView().getTopInventory();
-        if (topInventory != null && activeInventories.containsKey(player) && topInventory.equals(activeInventories.get(player))) {
+        if (activeInventories.containsKey(player) && topInventory.equals(activeInventories.get(player))) {
             event.setCancelled(true);
             RoundSM round = roundManager.getRoundByPlayer(player);
             if (round == null) {
@@ -82,7 +83,9 @@ public class TeleporterGui implements Listener {
             if (clickedItem != null && clickedItem.getType() == Material.PLAYER_HEAD) {
                 SkullMeta meta = (SkullMeta) clickedItem.getItemMeta();
                 if (meta != null && meta.hasOwner()) {
-                    Player target = Bukkit.getPlayer(meta.getOwningPlayer().getUniqueId());
+                    OfflinePlayer owningPlayer = meta.getOwningPlayer();
+                    assert owningPlayer != null;
+                    Player target = Bukkit.getPlayer(owningPlayer.getUniqueId());
                     if (target != null) {
                         PlayerSM targetSM = round.players.get(target);
                         if (targetSM == null || targetSM.mode != PlayerMode.PLAYING) {

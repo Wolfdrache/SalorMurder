@@ -1,8 +1,8 @@
 name: SalorMurder
 version: ${project.version}
 main: com.wolfdrache.salormurder.SalorMurder
-api-version: 1.19
-description: A underwater murder plugin for Minecraft 1.19.3
+api-version: 26.3
+description: A underwater murder plugin for Minecraft 26.3
 author: Wolfdrache
 depend: [MurderKnifes, Party]
 

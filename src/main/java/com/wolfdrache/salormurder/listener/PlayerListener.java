@@ -94,7 +94,6 @@ public class PlayerListener implements Listener {
         ItemStack item = event.getItemDrop().getItemStack();
         if (!LootChest.getLootTableMaterials().contains(item.getType())) {
             event.setCancelled(true);
-            return;
         }
     }
 
@@ -131,7 +130,6 @@ public class PlayerListener implements Listener {
         if (round.mode == RoundMode.STARTING) {
             if (event.getFrom().distance(event.getTo()) > 0.1) {
                 event.setCancelled(true);
-                return;
             }
         }
     }

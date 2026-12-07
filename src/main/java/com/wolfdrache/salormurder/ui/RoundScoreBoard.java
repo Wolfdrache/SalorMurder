@@ -46,24 +46,21 @@ public class RoundScoreBoard {
     }
 
     public static String getPlayerStatus(PlayerSM playerSM) {
-        switch (playerSM.mode) {
-            case PLAYING:
-                switch (playerSM.role) {
-                    case DETECTIVE: return "§bDetektiv";
-                    case MURDERER: return "§cMörder";
-                    case INNOCENT: return "§aUnschuldiger";
-                }
-            case SPECTATING:
-                return "§3Zuschauer";
-            default:
-                return "§7Unbekannt";
-        }
+        return switch (playerSM.mode) {
+            case PLAYING -> switch (playerSM.role) {
+                case DETECTIVE -> "§bDetektiv";
+                case MURDERER -> "§cMörder";
+                case INNOCENT -> "§aUnschuldiger";
+            };
+            case SPECTATING -> "§3Zuschauer";
+            default -> "§7Unbekannt";
+        };
     }
 
     private static void updateScoreboardForPlayer(Player player, RoundSM round) {
         ScoreboardData data = boards.get(player);
         if (data == null) {
-            createScoreboard(player, round);
+            createScoreboard(player);
             data = boards.get(player);
         }
 
@@ -104,7 +101,7 @@ public class RoundScoreBoard {
         return alivePlayersCount + "/" + playersInGame;
     }
 
-    private static void createScoreboard(Player player, RoundSM round) {
+    private static void createScoreboard(Player player) {
         if (boards.containsKey(player)) {
             return; // Scoreboard already exists for this player
         }

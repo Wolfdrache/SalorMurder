@@ -92,7 +92,7 @@ public class AdminCommand implements TabExecutor {
             }
             if (args[1].equalsIgnoreCase("kill")) {
                 return round.getPlayersByMode(PlayerMode.PLAYING).stream()
-                    .map(player -> player.getName())
+                    .map(Player::getName)
                     .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
                     .toList();
             }

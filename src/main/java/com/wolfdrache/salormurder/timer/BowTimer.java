@@ -41,9 +41,7 @@ public class BowTimer {
         if (data != null && !data.task.isCancelled()) {
             data.task.cancel();
         }
-        BukkitTask task = Bukkit.getScheduler().runTaskTimer(SalorMurder.getInstance(), () -> {
-            update(player);
-        }, 0, 20L);
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(SalorMurder.getInstance(), () -> update(player), 0, 20L);
         int bowCooldown = fileManager.getTime(Time.TRIDENT_RELOAD);
         player.getInventory().setItem(8, NavItems.arrowCooldownItem.asQuantity(bowCooldown));
         bowTasks.put(player, new Data(bowCooldown, task));

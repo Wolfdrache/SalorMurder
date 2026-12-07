@@ -33,7 +33,7 @@ public class RoundSM implements IRound {
         return List.copyOf(players.keySet());
     }
 
-    public static enum RoundMode implements IRoundMode {
+    public enum RoundMode implements IRoundMode {
         WAITING (false, true, false, false, "§eWaiting"),
         STARTING (false, false, false, true, "§eStarting"),
         RUNNING (false, false, false, true, "§eRunning"),
@@ -86,18 +86,15 @@ public class RoundSM implements IRound {
         this.map = map;
     }
 
-    public boolean addPlayer(Player player) {
-        if (players.containsKey(player)) return false;
+    public void addPlayer(Player player) {
+        if (players.containsKey(player)) return;
         if (mode == RoundMode.WAITING) {
             players.put(player, new PlayerSM(PlayerMode.WAITING));
         } else if (mode == RoundMode.RUNNING) {
             players.put(player, new PlayerSM(PlayerMode.SPECTATING));
         } else if (mode == RoundMode.EDIT) {
             players.put(player, new PlayerSM(PlayerMode.EDIT));
-        } else if (mode == RoundMode.ENDING) {
-            return false;
         }
-        return true;
     }
 
     public boolean hasFreeSlot() {

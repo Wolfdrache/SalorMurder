@@ -10,9 +10,8 @@ import com.wolfdrache.salormurder.models.RoundSM;
 public class TabHelper {
 
     public static void updateTabList(RoundSM round) {
-        String header = "§3§lSailors§c§lMurder\n";
-        String footer = "\n§7Map: §e" + round.map.name +
-                "\n§7Zeit: §e" + formatTime(round.time) +
+        String header = "§3§lSailors§c§lMurder\n§7Map: §e" + round.map.name + "\n";
+        String footer = "\n§7Zeit: §e" + formatTime(round.time) +
                 "\n§7Gebaut von: " + round.map.builder;
         for (Player player : round.players.keySet()) {
             var playerSM = round.players.get(player);

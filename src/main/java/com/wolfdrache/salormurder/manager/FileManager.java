@@ -44,7 +44,7 @@ public class FileManager {
             return maps;
         }
 
-        File[] mapFiles = mapsFolder.listFiles((dir, name) -> name.endsWith(".yml"));
+        File[] mapFiles = mapsFolder.listFiles((_, name) -> name.endsWith(".yml"));
         
         if (mapFiles == null || mapFiles.length == 0) {
             plugin.getLogger().warning("No map files found SalorMurder!");
@@ -117,10 +117,8 @@ public class FileManager {
     public List<Location> getJoinSigns() {
         List<Location> joinSignLocations = new ArrayList<>();
         List<Map<?, ?>> joinSignMaps = plugin.getConfig().getMapList("joinSigns");
-        if (joinSignMaps != null) {
-            for (Map<?, ?> joinSignMap : joinSignMaps) {
-                joinSignLocations.add(getWorldLocation(joinSignMap));
-            }
+        for (Map<?, ?> joinSignMap : joinSignMaps) {
+            joinSignLocations.add(getWorldLocation(joinSignMap));
         }
         return joinSignLocations;
     }
@@ -182,7 +180,7 @@ public class FileManager {
             if (lootableMaterials.contains(Material.EMERALD)) {
                 tridentMaterial = Material.EMERALD;
             } else {
-                tridentMaterial = lootableMaterials.get(0);
+                tridentMaterial = lootableMaterials.getFirst();
             }
         }
         return new ItemStack(tridentMaterial, tridentAmount);

@@ -24,6 +24,6 @@ public class LootChestHelper {
     }
     
     public static boolean isLootChest(ArmorStand armorstand) {
-        return armorstand.getScoreboardTags().contains(LOOT_CHEST_KEY.toString());
+        return armorstand.getScoreboardTags().contains(LOOT_CHEST_KEY);
     }
 }

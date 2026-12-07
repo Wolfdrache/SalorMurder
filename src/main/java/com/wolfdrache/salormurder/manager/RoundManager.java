@@ -267,11 +267,10 @@ public class RoundManager {
             if (playerSM.mode != PlayerMode.PLAYING) continue;
             if (playerSM.role == Role.MURDERER) {
                 winningRole = Role.MURDERER;
-                break;
             } else {
                 winningRole = Role.INNOCENT;
-                break;
             }
+            break;
         }
 
         if (winningRole != null) {
@@ -429,8 +428,8 @@ public class RoundManager {
         return null;
     }
 
-    private RoundSM getRandomRoundByMode(RoundMode waiting) {
-        List<RoundSM> roundsByMode = getRoundsByMode(waiting);
+    private RoundSM getRandomRoundByMode(RoundMode mode) {
+        List<RoundSM> roundsByMode = getRoundsByMode(mode);
         if (roundsByMode.isEmpty()) {
             return null;
         }
@@ -490,6 +489,7 @@ public class RoundManager {
             }
             return true;
         } else {
+            assert tridentCost != null;
             int missingAmount = tridentCost.getAmount() - player.getInventory().all(tridentCost.getType()).values().stream().mapToInt(ItemStack::getAmount).sum();
             if (missingAmount > 0) {
                 String clueMessage = "Du brauchst noch " + missingAmount + " " + tridentCost.getType().name().toLowerCase() + ", um den Bogen zu erhalten.";

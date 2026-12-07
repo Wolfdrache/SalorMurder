@@ -48,15 +48,12 @@ public class InteractionListener implements Listener {
         if (item.equals(NavItems.leaveItem)) {
             event.setCancelled(true);
             roundManager.leavePlayer(player, true);
-            return;
         } else if (item.equals(NavItems.knifeSelectorItem)) {
             event.setCancelled(true);
             murderKnifes.openKnifeSelector(player);
-            return;
         } else if (item.equals(NavItems.spectatorTpItem)) {
             event.setCancelled(true);
             teleporterGui.open(player);
-            return;
         }
     }
 
@@ -114,7 +111,7 @@ public class InteractionListener implements Listener {
         if (block.getType().equals(Material.LEVER)) return true;
         if (block.getType().name().contains("FENCE_GATE")) return true;
         if (block.getType().name().contains("PRESSURE_PLATE")) return true;
-        if (block.getType().isInteractable()) return false;
+        if (block.getType().asBlockType().isInteractable()) return false;
         return true;
     }
 

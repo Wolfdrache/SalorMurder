@@ -7,6 +7,7 @@ import java.util.Map;
 
 import org.bukkit.Location;
 import org.bukkit.block.Sign;
+import org.bukkit.block.sign.Side;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.helper.Helper;
@@ -39,7 +40,7 @@ public class JoinSignManager {
         Collections.shuffle(waitingRounds);
         for (RoundSM round : waitingRounds) {
             if (!hasFreeSign()) break;
-            if (!hasRoundSign(round)) {
+            if (roundHasNoSign(round)) {
                 giveRoundToSign(round);
             }
         }
@@ -47,12 +48,12 @@ public class JoinSignManager {
     }
 
     public void replaceRoundSign(RoundSM round) {
-        if (!hasRoundSign(round)) return;
+        if (roundHasNoSign(round)) return;
         Location signLocation = getSignForRound(round);
         removeRoundFromSign(round);
         List<RoundSM> waitingRounds = roundManager.getRoundsByMode(RoundMode.WAITING);
         waitingRounds.removeAll(roundToSign.keySet());
-        RoundSM newRound = waitingRounds.isEmpty() ? null : waitingRounds.get(0);
+        RoundSM newRound = waitingRounds.isEmpty() ? null : waitingRounds.getFirst();
         if (newRound != null) {
             giveRoundToSign(newRound);
             updateSign(newRound);
@@ -68,8 +69,8 @@ public class JoinSignManager {
         roundManager.joinPlayer(player, round, true);
     }
 
-    public boolean hasRoundSign(RoundSM round) {
-        return roundToSign.containsKey(round);
+    public boolean roundHasNoSign(RoundSM round) {
+        return !roundToSign.containsKey(round);
     }
 
     private Location getSignForRound(RoundSM round) {
@@ -114,10 +115,10 @@ public class JoinSignManager {
 
     private void setEmptySign(Location location) {
         if(!(location.getBlock().getState() instanceof Sign sign)) return;
-        sign.line(0, Helper.createComponent("§3Sailors§cMurder"));
-        sign.line(1, Helper.createComponent("§7Keine Runde"));
-        sign.line(2, Helper.createComponent("§7verfügbar"));
-        sign.line(3, Helper.createComponent("§e-----------"));
+        sign.getSide(Side.FRONT).line(0, Helper.createComponent("§3Sailors§cMurder"));
+        sign.getSide(Side.FRONT).line(1, Helper.createComponent("§7Keine Runde"));
+        sign.getSide(Side.FRONT).line(2, Helper.createComponent("§7verfügbar"));
+        sign.getSide(Side.FRONT).line(3, Helper.createComponent("§e-----------"));
         sign.update();
     }
 
@@ -125,10 +126,10 @@ public class JoinSignManager {
         Location location = getSignForRound(round);
         if (location == null) return;
         if(!(location.getBlock().getState() instanceof Sign sign)) return;
-        sign.line(0, Helper.createComponent("§3Sailors§cMurder"));
-        sign.line(1, Helper.createComponent("§7Click to join"));
-        sign.line(2, Helper.createComponent("§e" + round.map.name));
-        sign.line(3, Helper.createComponent("§a" + round.players.size() + "/" + round.map.getMaxPlayers() + " Spieler"));
+        sign.getSide(Side.FRONT).line(0, Helper.createComponent("§3Sailors§cMurder"));
+        sign.getSide(Side.FRONT).line(1, Helper.createComponent("§7Click to join"));
+        sign.getSide(Side.FRONT).line(2, Helper.createComponent("§e" + round.map.name));
+        sign.getSide(Side.FRONT).line(3, Helper.createComponent("§a" + round.players.size() + "/" + round.map.getMaxPlayers() + " Spieler"));
         sign.update();
     }
 }

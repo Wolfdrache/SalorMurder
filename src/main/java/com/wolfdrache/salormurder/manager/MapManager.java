@@ -1,17 +1,10 @@
 package com.wolfdrache.salormurder.manager;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.bukkit.Bukkit;
-import org.bukkit.GameRule;
-import org.bukkit.Location;
-import org.bukkit.Server;
-import org.bukkit.World;
-import org.bukkit.WorldCreator;
-
+import org.bukkit.*;
 import com.wolfdrache.salormurder.models.MapSM;
 
 public class MapManager {
@@ -54,18 +47,19 @@ public class MapManager {
                 return world;
             }
 
-            File worldFolder = new File(server.getWorldContainer(), map.worldName);
-            if (!worldFolder.exists()) {
-                return null;
-            }
+//            File worldFolder = new File(server.getWorldContainer(), map.worldName);
+//            if (!worldFolder.exists()) {
+//                return null;
+//            }
 
             world = server.createWorld(new WorldCreator(map.worldName));
             if (world != null) {
-                world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-                world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-                world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-                world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
-                world.setGameRule(GameRule.DROWNING_DAMAGE, false);
+                world.setGameRule(GameRules.SHOW_ADVANCEMENT_MESSAGES, false);
+                world.setGameRule(GameRules.ADVANCE_TIME, false);
+                world.setGameRule(GameRules.ADVANCE_WEATHER, false);
+                world.setGameRule(GameRules.SEND_COMMAND_FEEDBACK, false);
+                world.setGameRule(GameRules.DROWNING_DAMAGE, false);
+                world.setGameRule(GameRules.LOCATOR_BAR, false);
                 world.setAutoSave(false);
             }
             return world;
@@ -77,10 +71,8 @@ public class MapManager {
             return;
         }
 
-        if (map.world != null) {
-            server.unloadWorld(map.world, false);
-            map.world = null;
-        }
+        server.unloadWorld(map.world, false);
+        map.world = null;
     }
 
     public void saveWorld(MapSM map) {

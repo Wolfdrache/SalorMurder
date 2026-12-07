@@ -15,6 +15,7 @@ import com.wolfdrache.salormurder.helper.MessageHelper;
 import com.wolfdrache.salormurder.manager.RoundManager;
 import com.wolfdrache.salormurder.models.RoundSM;
 import com.wolfdrache.salormurder.models.RoundSM.RoundMode;
+import org.jspecify.annotations.NonNull;
 
 public class ForceJoinCommand implements TabExecutor {
     private final RoundManager roundManager;
@@ -93,19 +94,23 @@ public class ForceJoinCommand implements TabExecutor {
                 return List.of();
             }
 
-            List<String> suggestions = new ArrayList<>();
-
-            if ("@a".startsWith(currentPartial) && !selectedPlayers.contains("@a")) {
-                suggestions.add("@a");
-            }
-            for (Player player : sender.getServer().getOnlinePlayers()) {
-                String name = player.getName();
-                if (selectedPlayers.contains(name.toLowerCase())) continue;
-                if (!name.toLowerCase().startsWith(currentPartial)) continue;
-                suggestions.add(name);
-            }
-            return suggestions;
+            return createSuggestions(sender, currentPartial, selectedPlayers);
         }
         return List.of();
+    }
+
+    private static @NonNull List<String> createSuggestions(CommandSender sender, String currentPartial, Set<String> selectedPlayers) {
+        List<String> suggestions = new ArrayList<>();
+
+        if ("@a".startsWith(currentPartial) && !selectedPlayers.contains("@a")) {
+            suggestions.add("@a");
+        }
+        for (Player player : sender.getServer().getOnlinePlayers()) {
+            String name = player.getName();
+            if (selectedPlayers.contains(name.toLowerCase())) continue;
+            if (!name.toLowerCase().startsWith(currentPartial)) continue;
+            suggestions.add(name);
+        }
+        return suggestions;
     }
 }

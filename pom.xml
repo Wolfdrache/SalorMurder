@@ -10,10 +10,12 @@
     <packaging>jar</packaging>
 
     <name>SalorMurder</name>
-    <description>A underwater murder plugin for Minecraft 1.19.3</description>
+    <description>A underwater murder plugin for Minecraft 26.3</description>
 
     <properties>
-        <java.version>17</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -53,21 +55,21 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.19.3-R0.1-SNAPSHOT</version>
+            <version>26.3.build.273-stable</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.github.Wolfdrache</groupId>
             <artifactId>MurderKnifes</artifactId>
-            <version>3da28ff96d</version>
+            <version>22cd461b15</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.github.Wolfdrache.Party</groupId>
             <artifactId>party-api</artifactId>
-            <version>1b7a85e2b1</version>
+            <version>2a33091e3a</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

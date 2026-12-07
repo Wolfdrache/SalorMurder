@@ -1,6 +1,7 @@
 package com.wolfdrache.salormurder.listener;
 
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Hanging;
 import org.bukkit.entity.Player;
@@ -51,7 +52,9 @@ public class DamageListener implements Listener {
         RoundSM round = roundManager.getRoundByPlayer(player);
         if (round == null) return;
         player.setFallDistance(0);
-        player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
+        AttributeInstance health = player.getAttribute(Attribute.MAX_HEALTH);
+        assert health != null;
+        player.setHealth(health.getBaseValue());
         if (round.mode == RoundMode.RUNNING) {
             event.setDamage(0);
             return;

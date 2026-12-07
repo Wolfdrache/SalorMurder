@@ -57,8 +57,7 @@ public class StatsManager {
         if (playerStatsMap.containsKey(player)) {
             return playerStatsMap.get(player);
         } else {
-            PlayerStats stats = fileManager.loadPlayerStats(player);
-            return stats;
+            return fileManager.loadPlayerStats(player);
         }
     }
 
@@ -125,6 +124,6 @@ public class StatsManager {
     }
 
     public int getLowestPointsForLeaderboard() {
-        return leaderBoardManager.getPointsOfRank(getLowestRankLB());
+        return getPointsForRank(getLowestRankLB());
     }
 }

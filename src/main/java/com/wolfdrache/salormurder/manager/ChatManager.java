@@ -1,13 +1,12 @@
 package com.wolfdrache.salormurder.manager;
 
-import javax.annotation.Nullable;
-
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.salormurder.models.PlayerSM;
 import com.wolfdrache.salormurder.models.PlayerSM.PlayerMode;
 import com.wolfdrache.salormurder.models.RoundSM;
+import org.jetbrains.annotations.Nullable;
 
 public class ChatManager {
     private final String spectatorPrefix = "§7[§c☠§7] §r";

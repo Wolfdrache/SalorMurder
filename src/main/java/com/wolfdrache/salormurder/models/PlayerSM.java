@@ -1,7 +1,7 @@
 package com.wolfdrache.salormurder.models;
 
 public class PlayerSM {
-    public static enum PlayerMode {
+    public enum PlayerMode {
         WAITING,
         PLAYING,
         SPECTATING,
@@ -9,7 +9,7 @@ public class PlayerSM {
         EDIT
     }
 
-    public static enum Role {
+    public enum Role {
         INNOCENT (true),
         MURDERER (false),
         DETECTIVE (true);
