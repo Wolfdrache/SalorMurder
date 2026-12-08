@@ -1,5 +1,6 @@
 package com.wolfdrache.salormurder;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.coins.CoinService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRoundMode;
@@ -48,46 +49,16 @@ public class SalorMurder extends JavaPlugin {
     @Override
     public void onEnable(){
         instance = this;
-        partyService = setupService(PartyService.class);
-        if (partyService == null) {
-            getLogger().severe("Party API service not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        reportService = setupService(ReportService.class);
-        if (reportService == null) {
-            getLogger().severe("ReportService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        gameService = setupService(GameService.class);
-        if (gameService == null) {
-            getLogger().severe("GameService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        roundService = setupService(RoundService.class);
-        if (roundService == null) {
-            getLogger().severe("RoundService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        achievementService = setupService(AchievementService.class);
-        if (achievementService == null) {
-            getLogger().severe("AchievementService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+        partyService = ApiService.getPartyService();
+        reportService = ApiService.getReportService();
+        gameService = ApiService.getGameService();
+        roundService = ApiService.getRoundService();
+        achievementService = ApiService.getAchievementService();
+        coinService = ApiService.getCoinService();
 
         murderKnifes = setupService(MurderKnifesAPI.class);
         if (murderKnifes == null) {
             getLogger().severe("MurderKnifes API not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        coinService = setupService(CoinService.class);
-        if (coinService == null) {
-            getLogger().severe("CoinService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }

@@ -16,9 +16,9 @@ public class LootChestHelper {
         else if (displayLocation.getYaw() >= 112.5) displayLocation.add(0.5, 0, 0);
         else if (displayLocation.getYaw() >= 67.5) displayLocation.add(0.5, 0, -0.5);
         else if (displayLocation.getYaw() >= 22.5) displayLocation.add(0, 0, -0.5);
-        else if (displayLocation.getYaw() >= -22.5) displayLocation.add(0, 0, 0.5);
+        else if (displayLocation.getYaw() >= -22.5) displayLocation.add(-0.5, 0, -0.5);
         else if (displayLocation.getYaw() >= -67.5) displayLocation.add(-0.5, 0, 0);
-        else if (displayLocation.getYaw() >= -112.5) displayLocation.add(0.5, 0, 0);
+        else if (displayLocation.getYaw() >= -112.5) displayLocation.add(-0.5, 0, 0.5);
         else if (displayLocation.getYaw() >= -157.5) displayLocation.add(0, 0, 0.5);
         else displayLocation.add(0.5, 0, 0.5);
         BlockDisplay blockDisplay = location.getWorld().spawn(displayLocation, BlockDisplay.class);

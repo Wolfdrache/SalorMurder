@@ -133,9 +133,15 @@ public class RoundManager {
             roundService.registerPlayerToRound(player, round, SalorMurder.getInstance());
             givePlayerWaitingAttributes(player);
             player.setGameMode(GameMode.ADVENTURE);
+            if (round.map.dolphin >= 1) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.DOLPHINS_GRACE, Integer.MAX_VALUE, round.map.dolphin - 1, false, false, false));
+            }
             return;
         } else if (round.mode == RoundMode.STARTING || round.mode == RoundMode.RUNNING) {
             player.teleport(round.map.world.getSpawnLocation());
+            if (round.map.dolphin >= 1) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.DOLPHINS_GRACE, Integer.MAX_VALUE, round.map.dolphin - 1, false, false, false));
+            }
             round.addPlayer(player);
             activePlayers.put(player, round);
             giveRoleItems(player);

@@ -8,13 +8,11 @@ import java.util.Map;
 import com.wolfdrache.salormurder.SalorMurder;
 import org.bukkit.*;
 import com.wolfdrache.salormurder.models.MapSM;
-import org.bukkit.plugin.Plugin;
 
 public class MapManager {
     private final FileManager fileManager;
     private final List<MapSM> maps;
     private final Server server;
-    private final Plugin plugin;
 
     private final Map<MapSM, Object> worldLoadingTasks = new HashMap<>();
 
@@ -22,7 +20,6 @@ public class MapManager {
         this.fileManager = fileManager;
         maps = this.fileManager.loadMaps();
         server = Bukkit.getServer();
-        plugin = SalorMurder.getInstance();
     }
 
     public void addWorldToMap(MapSM map, World world){
@@ -45,14 +42,15 @@ public class MapManager {
             return null;
         }
 
-        NamespacedKey worldKey = NamespacedKey.fromString(map.worldName, plugin);
+        NamespacedKey worldKey = new NamespacedKey(
+                SalorMurder.getInstance(),
+                map.worldName
+        );
 
         synchronized (worldLoadingTasks.computeIfAbsent(map, _ -> new Object())) {
 
-            World world = null;
-            if (worldKey != null) {
-                world = server.getWorld(worldKey);
-            }
+            World world;
+            world = server.getWorld(worldKey);
             if (world == null) {
                 world = server.getWorld(map.worldName);
             }
@@ -63,14 +61,14 @@ public class MapManager {
             }
 
             File worldFolder = new File(server.getLevelDirectory().toFile(), "dimensions/minecraft/" + map.worldName);
-            plugin.getLogger().info(
+            SalorMurder.getInstance().getLogger().info(
                     "Legacy: " + worldFolder.getAbsolutePath()
             );
             if (worldFolder.exists()) {
                 world = server.createWorld(new WorldCreator(map.worldName));
-            } else if (worldKey != null) {
+            } else {
                 File namespacedFolder = new File(server.getLevelDirectory().toFile(), "dimensions" + File.separator + worldKey.getNamespace() + File.separator + worldKey.getKey());
-                plugin.getLogger().info(
+                SalorMurder.getInstance().getLogger().info(
                         "Namespaced: " + namespacedFolder.getAbsolutePath()
                 );
                 if (namespacedFolder.exists()) {
