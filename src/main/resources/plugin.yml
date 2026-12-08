@@ -7,9 +7,16 @@ author: Wolfdrache
 depend: [MurderKnifes, Party]
 
 permissions:
+  salormurder.admin:
+    description: Allows the player to use admin commands for salormurder.
+    default: false
   salormurder.smadmin.map:
     description: Allows the player to manage maps for salormurder.
     default: false
+    children:
+      salormurder.admin: true
   salormurder.smadmin.round:
     description: Allows the player to manage rounds for salormurder.
     default: false
+    children:
+      salormurder.admin: true

@@ -121,7 +121,7 @@ public class SalorMurder extends JavaPlugin {
         gameService.registerCommand(this, GameService.CommandType.LEAVE, new LeaveCommand(roundManager));
         gameService.registerCommand(this, GameService.CommandType.START, new StartCommand(roundManager));
         gameService.registerCommand(this, GameService.CommandType.FORCEJOIN, new ForceJoinCommand(roundManager));
-        gameService.registerCommand(this, GameService.CommandType.ADMIN, new AdminCommand(roundManager));
+        gameService.registerCommand(this, GameService.CommandType.ADMIN, new AdminCommand(roundManager), Bukkit.getPluginManager().getPermission("salormurder.admin"));
         gameService.registerCommand(this, GameService.CommandType.STATS, new StatsCommand(statsManager));
         gameService.registerPluginAlias(this, reportCategory);
 
