@@ -14,10 +14,15 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 
 public class MessageHelper {
-    private static final String prefix = "§3§lSailors§c§lMurder §7» §e";
+    public static String getPrefix(boolean bold) {
+        return bold ? "§3§lSailors§c§lMurder" : "§3Sailors§cMurder";
+    }
+    private static String prefix(boolean bold) {
+        return getPrefix(bold) + " §7» §e";
+    }
     
     public static void sendMessage(Player player, String message) {
-        player.sendMessage(prefix + message);
+        player.sendMessage(prefix(true) + message);
     }
     
     public static void sendTitle(Player player, String title, String subtitle, int fadeIn, int stay, int fadeOut) {

@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
+import com.wolfdrache.serverapi.gamemodes.IStatsManager;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -20,7 +21,7 @@ import com.wolfdrache.salormurder.models.PlayerStats;
 
 import net.kyori.adventure.text.Component;
 
-public class StatsManager {
+public class StatsManager implements IStatsManager {
     private final FileManager fileManager;
     private final LeaderBoardManager leaderBoardManager;
 
@@ -37,11 +38,13 @@ public class StatsManager {
         leaderBoardManager.onPlayerLoaded(player);
     }
 
+    @Override
     public void updateLeaderboard() {
         leaderBoardManager.updateLeaderboard();
         saveAllPlayerStats(false);
     }
 
+    @Override
     public void savePlayerStats(Player player, boolean removeAfterSave) {
         if (playerStatsMap.containsKey(player)) {
             PlayerStats stats = playerStatsMap.get(player);
@@ -53,6 +56,17 @@ public class StatsManager {
         }
     }
 
+    @Override
+    public int getRankForPlayer(OfflinePlayer target) {
+        return leaderBoardManager.getRank(target);
+    }
+
+    @Override
+    public OfflinePlayer getPlayerAtRank(int rank) {
+        return leaderBoardManager.getPlayerAtRank(rank);
+    }
+
+    @Override
     public PlayerStats getPlayerStats(OfflinePlayer player) {
         if (playerStatsMap.containsKey(player)) {
             return playerStatsMap.get(player);
@@ -79,6 +93,7 @@ public class StatsManager {
         return output;
     }
 
+    @Override
     public void showPlayerStats(Player sender, OfflinePlayer targetPlayer) {
         sender.sendMessage("§8§m------------------------------");
         sender.sendMessage("§3§lSailors§c§lMurder §7| §fStats von §e" + Helper.getPlayerRankName(targetPlayer));
@@ -111,6 +126,7 @@ public class StatsManager {
         }
     }
 
+    @Override
     public void despawnArmorstands() {
         leaderBoardManager.removeOldArmorstands(SalorMurder.getInstance());
     }
@@ -119,6 +135,7 @@ public class StatsManager {
         return leaderBoardManager.getLowestLeaderboardRank();
     }
 
+    @Override
     public int getPointsForRank(int rank) {
         return leaderBoardManager.getPointsOfRank(rank);
     }

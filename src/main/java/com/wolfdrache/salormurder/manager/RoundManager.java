@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.GameMode;
@@ -65,10 +66,10 @@ public class RoundManager {
 
     public final List<Player> joiningPlayers = new ArrayList<>();
 
-    public RoundManager(PartyService partyService, GameService gameService, RoundService roundService, MurderKnifesAPI murderKnifes, MapManager mapManager, StatsManager statsManager, CoinManager coinManager, FileManager fileManager) {
-        this.partyService = partyService;
-        this.gameService = gameService;
-        this.roundService = roundService;
+    public RoundManager(MurderKnifesAPI murderKnifes, MapManager mapManager, StatsManager statsManager, CoinManager coinManager, FileManager fileManager) {
+        this.partyService = ApiService.getPartyService();
+        this.gameService = ApiService.getGameService();
+        this.roundService = ApiService.getRoundService();
         this.murderKnifes = murderKnifes;
         this.mapManager = mapManager;
         this.statsManager = statsManager;

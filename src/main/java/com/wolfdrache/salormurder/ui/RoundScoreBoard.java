@@ -3,6 +3,7 @@ package com.wolfdrache.salormurder.ui;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.wolfdrache.salormurder.helper.MessageHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
@@ -109,7 +110,7 @@ public class RoundScoreBoard {
 
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
 
-        Objective objective = board.registerNewObjective("sm", Criteria.DUMMY, Helper.createComponent("§3§lSailors§c§lMurder"));
+        Objective objective = board.registerNewObjective("sm", Criteria.DUMMY, Helper.createComponent(MessageHelper.getPrefix(true)));
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         int score = 15;

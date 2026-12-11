@@ -1,10 +1,10 @@
 package com.wolfdrache.salormurder.manager;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.wolfdrache.helper.WorldHelper;
 import com.wolfdrache.salormurder.SalorMurder;
 import org.bukkit.*;
 import com.wolfdrache.salormurder.models.MapSM;
@@ -38,50 +38,12 @@ public class MapManager {
     }
 
     public World getOrLoadWorld(MapSM map) {
-        if (map == null || map.worldName == null) {
+        WorldHelper.WorldLoaderData loadedWorld = WorldHelper.getOrLoadWorld(map.worldName, SalorMurder.getInstance());
+        if (loadedWorld == null) {
             return null;
         }
-
-        NamespacedKey worldKey = new NamespacedKey(
-                SalorMurder.getInstance(),
-                map.worldName
-        );
-
-        synchronized (worldLoadingTasks.computeIfAbsent(map, _ -> new Object())) {
-
-            World world;
-            world = server.getWorld(worldKey);
-            if (world == null) {
-                world = server.getWorld(map.worldName);
-            }
-
-            if (world != null) {
-                configureWorld(world, false);
-                return world;
-            }
-
-            File worldFolder = new File(server.getLevelDirectory().toFile(), "dimensions/minecraft/" + map.worldName);
-            SalorMurder.getInstance().getLogger().info(
-                    "Legacy: " + worldFolder.getAbsolutePath()
-            );
-            if (worldFolder.exists()) {
-                world = server.createWorld(new WorldCreator(map.worldName));
-            } else {
-                File namespacedFolder = new File(server.getLevelDirectory().toFile(), "dimensions" + File.separator + worldKey.getNamespace() + File.separator + worldKey.getKey());
-                SalorMurder.getInstance().getLogger().info(
-                        "Namespaced: " + namespacedFolder.getAbsolutePath()
-                );
-                if (namespacedFolder.exists()) {
-                    world = server.createWorld(new WorldCreator(worldKey));
-                }
-            }
-
-            if (world != null) {
-                configureWorld(world, true);
-            }
-
-            return world;
-        }
+        configureWorld(loadedWorld.world(), !loadedWorld.wasLoaded());
+        return loadedWorld.world();
     }
 
     private void configureWorld(World world, boolean newWorld) {

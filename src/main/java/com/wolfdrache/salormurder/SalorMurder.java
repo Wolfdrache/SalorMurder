@@ -1,7 +1,11 @@
 package com.wolfdrache.salormurder;
 
+import com.wolfdrache.salormurder.helper.MessageHelper;
 import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.coins.CoinService;
+import com.wolfdrache.serverapi.gamemodes.GameCmdCategory;
+import com.wolfdrache.serverapi.gamemodes.GmLeaderboardCommand;
+import com.wolfdrache.serverapi.gamemodes.GmStatsCommand;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRoundMode;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
@@ -26,12 +30,6 @@ import com.wolfdrache.serverapi.reports.ReportService;
 public class SalorMurder extends JavaPlugin {
     private static SalorMurder instance;
     private MurderKnifesAPI murderKnifes;
-    private PartyService partyService;
-    private ReportService reportService;
-    private GameService gameService;
-    private RoundService roundService;
-    private AchievementService achievementService;
-    private CoinService coinService;
 
     private FileManager fileManager;
     private MapManager mapManager;
@@ -49,12 +47,6 @@ public class SalorMurder extends JavaPlugin {
     @Override
     public void onEnable(){
         instance = this;
-        partyService = ApiService.getPartyService();
-        reportService = ApiService.getReportService();
-        gameService = ApiService.getGameService();
-        roundService = ApiService.getRoundService();
-        achievementService = ApiService.getAchievementService();
-        coinService = ApiService.getCoinService();
 
         murderKnifes = setupService(MurderKnifesAPI.class);
         if (murderKnifes == null) {
@@ -66,9 +58,9 @@ public class SalorMurder extends JavaPlugin {
         fileManager = new FileManager(this);
         chatManager = new ChatManager();
         statsManager = new StatsManager(fileManager);
-        coinManager = new CoinManager(coinService, fileManager, statsManager);
+        coinManager = new CoinManager(fileManager, statsManager);
         mapManager = new MapManager(fileManager);
-        roundManager = new RoundManager(partyService, gameService, roundService, murderKnifes, mapManager, statsManager, coinManager, fileManager);
+        roundManager = new RoundManager(murderKnifes, mapManager, statsManager, coinManager, fileManager);
 
         joinSignManager = new JoinSignManager(roundManager, fileManager);
         roundTimer = new RoundTimer(roundManager, fileManager);
@@ -77,7 +69,7 @@ public class SalorMurder extends JavaPlugin {
 
         teleporterGui = new TeleporterGui(roundManager);
 
-        AchievementHelper.setStatics(achievementService, statsManager);
+        AchievementHelper.setStatics(statsManager);
         AchievementTracker.setRequiredRandomKills(3);
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
@@ -88,16 +80,19 @@ public class SalorMurder extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WorldChangeListener(roundManager, fileManager), this);
 
         String reportCategory = "SailorsMurder";
-        gameService.registerCommand(this, GameService.CommandType.JOIN, new JoinCommand(roundManager));
-        gameService.registerCommand(this, GameService.CommandType.LEAVE, new LeaveCommand(roundManager));
-        gameService.registerCommand(this, GameService.CommandType.START, new StartCommand(roundManager));
-        gameService.registerCommand(this, GameService.CommandType.FORCEJOIN, new ForceJoinCommand(roundManager));
-        gameService.registerCommand(this, GameService.CommandType.ADMIN, new AdminCommand(roundManager), Bukkit.getPluginManager().getPermission("salormurder.admin"));
-        gameService.registerCommand(this, GameService.CommandType.STATS, new StatsCommand(statsManager));
-        gameService.registerPluginAlias(this, reportCategory);
+        GameService gameService = ApiService.getGameService();
+        GameCmdCategory gmCategory = gameService.registerCommandCategory("SailorsMurder", this);
+        gameService.registerCommand(gmCategory, GameService.CommandType.JOIN, new JoinCommand(roundManager));
+        gameService.registerCommand(gmCategory, GameService.CommandType.LEAVE, new LeaveCommand(roundManager));
+        gameService.registerCommand(gmCategory, GameService.CommandType.START, new StartCommand(roundManager));
+        gameService.registerCommand(gmCategory, GameService.CommandType.FORCEJOIN, new ForceJoinCommand(roundManager));
+        gameService.registerCommand(gmCategory, GameService.CommandType.ADMIN, new AdminCommand(roundManager), Bukkit.getPluginManager().getPermission("salormurder.admin"));
+        gameService.registerCommand(gmCategory, GameService.CommandType.STATS, new GmStatsCommand(statsManager));
+        gameService.registerCommand(gmCategory, GameService.CommandType.LEADERBOARD, new GmLeaderboardCommand(statsManager, MessageHelper.getPrefix(true)));
 
         gameService.registerStatsDisplayItem(player -> statsManager.getPlayerStatsItem(player));
 
+        ReportService reportService = ApiService.getReportService();
         reportService.createCategory(reportCategory);
         reportService.addReason(reportCategory, "teaming");
         reportService.addReason(reportCategory, "hacking");

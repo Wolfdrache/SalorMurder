@@ -1,5 +1,6 @@
 package com.wolfdrache.salormurder.manager;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.coins.CoinService;
 import org.bukkit.entity.Player;
 
@@ -12,8 +13,8 @@ public class CoinManager {
     private final FileManager fileManager;
     private final StatsManager statsManager;
 
-    public CoinManager(CoinService coinService, FileManager fileManager, StatsManager statsManager) {
-        this.coinService = coinService;
+    public CoinManager(FileManager fileManager, StatsManager statsManager) {
+        this.coinService = ApiService.getCoinService();
         this.fileManager = fileManager;
         this.statsManager = statsManager;
     }
