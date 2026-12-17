@@ -39,12 +39,15 @@ public class StatsManager implements IStatsManager {
     }
 
     @Override
+    public LeaderBoardManager getLeaderBoardManager() {
+        return leaderBoardManager;
+    }
+
     public void updateLeaderboard() {
         leaderBoardManager.updateLeaderboard();
         saveAllPlayerStats(false);
     }
 
-    @Override
     public void savePlayerStats(Player player, boolean removeAfterSave) {
         if (playerStatsMap.containsKey(player)) {
             PlayerStats stats = playerStatsMap.get(player);
@@ -56,17 +59,14 @@ public class StatsManager implements IStatsManager {
         }
     }
 
-    @Override
     public int getRankForPlayer(OfflinePlayer target) {
         return leaderBoardManager.getRank(target);
     }
 
-    @Override
     public OfflinePlayer getPlayerAtRank(int rank) {
         return leaderBoardManager.getPlayerAtRank(rank);
     }
 
-    @Override
     public PlayerStats getPlayerStats(OfflinePlayer player) {
         if (playerStatsMap.containsKey(player)) {
             return playerStatsMap.get(player);
@@ -135,7 +135,6 @@ public class StatsManager implements IStatsManager {
         return leaderBoardManager.getLowestLeaderboardRank();
     }
 
-    @Override
     public int getPointsForRank(int rank) {
         return leaderBoardManager.getPointsOfRank(rank);
     }

@@ -131,7 +131,7 @@ public class RoundManager {
             giveRoleItems(player);
             joinSignManager.updateSign(round);
             MessageHelper.playerJoinRound(player, round);
-            roundService.registerPlayerToRound(player, round, SalorMurder.getInstance());
+            roundService.registerPlayerToRound(player, round, SalorMurder.getGameCategory());
             givePlayerWaitingAttributes(player);
             player.setGameMode(GameMode.ADVENTURE);
             if (round.map.dolphin >= 1) {
@@ -148,7 +148,7 @@ public class RoundManager {
             giveRoleItems(player);
             givePlayerSpectatorAttributes(player);
             MessageHelper.playerSpectateRound(player, round);
-            roundService.registerPlayerToRound(player, round, SalorMurder.getInstance());
+            roundService.registerPlayerToRound(player, round, SalorMurder.getGameCategory());
             player.setGameMode(GameMode.ADVENTURE);
             return;
         }

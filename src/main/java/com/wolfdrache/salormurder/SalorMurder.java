@@ -10,6 +10,7 @@ import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRoundMode;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundStatusUpdateEvent;
+import com.wolfdrache.serverapi.reports.ReportCategory;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -29,6 +30,8 @@ import com.wolfdrache.serverapi.reports.ReportService;
 
 public class SalorMurder extends JavaPlugin {
     private static SalorMurder instance;
+    private static GameCmdCategory gameCategory;
+
     private MurderKnifesAPI murderKnifes;
 
     private FileManager fileManager;
@@ -43,6 +46,10 @@ public class SalorMurder extends JavaPlugin {
     private BowTimer bowTimer;
 
     private TeleporterGui teleporterGui;
+
+    public static GameCmdCategory getGameCategory() {
+        return gameCategory;
+    }
 
     @Override
     public void onEnable(){
@@ -79,21 +86,20 @@ public class SalorMurder extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerListener(roundManager, statsManager, chatManager, bowTimer), this);
         getServer().getPluginManager().registerEvents(new WorldChangeListener(roundManager, fileManager), this);
 
-        String reportCategory = "SailorsMurder";
         GameService gameService = ApiService.getGameService();
-        GameCmdCategory gmCategory = gameService.registerCommandCategory("SailorsMurder", this);
-        gameService.registerCommand(gmCategory, GameService.CommandType.JOIN, new JoinCommand(roundManager));
-        gameService.registerCommand(gmCategory, GameService.CommandType.LEAVE, new LeaveCommand(roundManager));
-        gameService.registerCommand(gmCategory, GameService.CommandType.START, new StartCommand(roundManager));
-        gameService.registerCommand(gmCategory, GameService.CommandType.FORCEJOIN, new ForceJoinCommand(roundManager));
-        gameService.registerCommand(gmCategory, GameService.CommandType.ADMIN, new AdminCommand(roundManager), Bukkit.getPluginManager().getPermission("salormurder.admin"));
-        gameService.registerCommand(gmCategory, GameService.CommandType.STATS, new GmStatsCommand(statsManager));
-        gameService.registerCommand(gmCategory, GameService.CommandType.LEADERBOARD, new GmLeaderboardCommand(statsManager, MessageHelper.getPrefix(true)));
+        gameCategory = gameService.registerCommandCategory("SailorsMurder", this);
+        gameService.registerCommand(gameCategory, GameService.CommandType.JOIN, new JoinCommand(roundManager));
+        gameService.registerCommand(gameCategory, GameService.CommandType.LEAVE, new LeaveCommand(roundManager));
+        gameService.registerCommand(gameCategory, GameService.CommandType.START, new StartCommand(roundManager));
+        gameService.registerCommand(gameCategory, GameService.CommandType.FORCEJOIN, new ForceJoinCommand(roundManager));
+        gameService.registerCommand(gameCategory, GameService.CommandType.ADMIN, new AdminCommand(roundManager), Bukkit.getPluginManager().getPermission("salormurder.admin"));
+        gameService.registerCommand(gameCategory, GameService.CommandType.STATS, new GmStatsCommand(statsManager));
+        gameService.registerCommand(gameCategory, GameService.CommandType.LEADERBOARD, new GmLeaderboardCommand(statsManager, MessageHelper.getPrefix(true)));
 
         gameService.registerStatsDisplayItem(player -> statsManager.getPlayerStatsItem(player));
 
         ReportService reportService = ApiService.getReportService();
-        reportService.createCategory(reportCategory);
+        ReportCategory reportCategory = reportService.createCategory("SailorsMurder");
         reportService.addReason(reportCategory, "teaming");
         reportService.addReason(reportCategory, "hacking");
         reportService.addReason(reportCategory, "stats_boosting");
